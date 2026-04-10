@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartMob Hub - Premium Mobile Store</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{background:#f4f6fb;color:#333}
+header{background:#fff;padding:15px 50px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 10px rgba(0,0,0,.1);position:sticky;top:0;z-index:100}
+header h2{color:#6c63ff;}
+nav a{margin:0 15px;text-decoration:none;color:#333;font-weight:500;transition:.3s}
+nav a:hover{color:#6c63ff}
+.hero{height:70vh;background:url('https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1470&q=80') center/cover no-repeat;color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;position:relative}
+.hero::after{content:"";position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.5)}
+.hero h1{font-size:3rem;z-index:1;margin-bottom:15px}
+.hero p{font-size:1.2rem;z-index:1;margin-bottom:20px}
+.hero button{z-index:1;padding:12px 30px;border:none;border-radius:25px;background:#6c63ff;color:#fff;font-size:1rem;cursor:pointer;transition:.3s}
+.hero button:hover{background:#2b2d42}
+.section{padding:60px 50px}
+.section h2{text-align:center;margin-bottom:40px;color:#6c63ff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:25px}
+.card{background:#fff;padding:15px;border-radius:12px;box-shadow:0 5px 20px rgba(0,0,0,.08);transition:.3s;text-align:center;overflow:hidden}
+.card img{width:100%;border-radius:12px;margin-bottom:10px}
+.card h3{margin-bottom:10px}
+.card p{margin-bottom:10px;font-weight:600}
+.card button{padding:10px;border:none;border-radius:20px;background:#6c63ff;color:#fff;width:100%;margin-top:5px;cursor:pointer;transition:.3s}
+.card button:hover{background:#2b2d42}
+.drawer{position:fixed;right:-400px;top:0;width:400px;height:100%;background:#fff;padding:20px;transition:.3s;overflow:auto;z-index:200;box-shadow:-5px 0 15px rgba(0,0,0,.1)}
+.drawer.open{right:0}
+.drawer h3 span{font-size:1.5rem;color:#6c63ff;font-weight:bold;float:right;cursor:pointer;transition:.3s}
+.drawer h3 span:hover{color:#2b2d42}
+.checkout{background:#2ecc71;color:#fff;border:none;padding:12px;border-radius:15px;margin-top:10px;cursor:pointer;width:100%;font-weight:bold}
+.modal{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.5);display:none;justify-content:center;align-items:center;z-index:300}
+.modal-content{background:#fff;padding:20px;border-radius:10px;width:300px;text-align:center}
+footer{background:#2b2d42;color:#fff;text-align:center;padding:20px;margin-top:50px}
+footer a{color:#fff;margin:0 10px;text-decoration:none;font-weight:500}
+footer a:hover{color:#6c63ff}
+.repair-card{background:#6c63ff;color:#fff;text-align:center;padding:40px;border-radius:15px;transition:.3s;cursor:pointer}
+.repair-card:hover{background:#2b2d42}
+input, select, textarea{width:100%;padding:10px;margin:5px 0;border-radius:8px;border:1px solid #ccc;}
+button:disabled{background:#999;cursor:not-allowed;}
+</style>
+</head>
+
+<body>
+<header>
+<h2>SmartMob Hub</h2>
+<nav>
+<a href="#">Home</a>
+<a href="#brands">Brands</a>
+<a href="#repair">Repair</a>
+<a href="#contact">Contact</a>
+<a href="admin.html" target="_blank">Admin</a>
+<a href="#" onclick="toggleCart()">Cart</a>
+</nav>
+</header>
+
+<section class="hero">
+<h1>Premium Mobile Store</h1>
+<p>Compare • Buy • Repair</p>
+<button onclick="document.getElementById('brands').scrollIntoView({behavior:'smooth'})">Shop Now</button>
+</section>
+
+<section class="section" id="brands">
+<h2>Our Brands & Accessories</h2>
+<div class="grid">
+<div class="card"><img src="https://static0.howtogeekimages.com/wordpress/wp-content/uploads/2022/07/Samsung-logo-sign.jpg" alt="Samsung"><h3>Samsung</h3><button onclick="showBrand('samsung')">View Repair Services</button></div>
+<div class="card"><img src="https://asia-exstatic-vivofs.vivo.com/PSee2l50xoirPK7y/1650521676804/d87e031e0c7060414e49775983cf81ce.jpg" alt="Vivo"><h3>Vivo</h3><button onclick="showBrand('vivo')">View Repair Services</button></div>
+<div class="card"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQF-9oCfbXfoNopq5Ae7G_YidX2eUzaj3KmzA&s" alt="Oppo"><h3>Oppo</h3><button onclick="showBrand('oppo')">View Repair Services</button></div>
+<div class="card"><img src="https://www.whatmobile.com.pk/control/news/assets/29062022/f75cbe282eacce2a1dce0fcf3fca6ba4.jpg" alt="Infinix"><h3>Infinix</h3><button onclick="showBrand('infinix')">View Repair Services</button></div>
+<div class="card"><img src="https://elements-resized.envatousercontent.com/elements-cover-images/d734dc0a-2b6c-4fec-a7f3-1237cdce4e7b?w=316&cf_fit=scale-down&q=94&format=jpeg&s=4cbbe3d5eae7f7fd78c4018ecd9d1f76eb788d9cd32b0e09b93c826ef6540b58" alt="Accessories"><h3>Accessories</h3><button onclick="showBrand('accessories')">View Accessories</button></div>
+</div>
+</section>
+
+<section class="section" id="productsSection">
+<h2>Products & Services</h2>
+<div class="grid" id="products"></div>
+</section>
+
+<section class="section" id="repair">
+<h2>Mobile Repair Service</h2>
+<form id="repairForm" onsubmit="submitRepair(event)">
+<div class="repair-card">
+<h3>Tell us your problem</h3>
+<textarea id="problem" placeholder="Describe your issue" required></textarea>
+<input id="rname" placeholder="Name" required>
+<input id="rphone" placeholder="Phone" required>
+<input id="remail" placeholder="Email" required>
+<button type="submit" class="checkout">Submit Repair Request</button>
+</div>
+</form>
+</section>
+
+<section class="section" id="contact">
+<h2>Contact Us</h2>
+<p>Email: <a href="mailto:minahil27mano@gmail.com">minahil27mano@gmail.com</a></p>
+<p><a href="https://wa.me/923024209592" target="_blank">WhatsApp</a></p>
+<p><a href="https://instagram.com/onlinemobhub/" target="_blank">Instagram</a></p>
+<p><a href="https://www.facebook.com/onlinemobhub/" target="_blank">Facebook</a></p>
+</section>
+
+<footer>
+© SmartMob Hub | Follow us: 
+<a href="https://wa.me/923024209592" target="_blank">WhatsApp</a>
+<a href="https://instagram.com/onlinemobhub/" target="_blank">Instagram</a>
+<a href="https://www.facebook.com/onlinemobhub/" target="_blank">Facebook</a>
+</footer>
+
+<!-- CART -->
+<div class="drawer" id="cartDrawer">
+  <h3>
+    Cart 
+    <span onclick="toggleCart()">&#10005;</span>
+  </h3>
+  <div id="cartItems"></div>
+  <p id="total">Total: 0</p>
+  <select id="method"><option>Cash on Delivery</option><option>EasyPaisa</option><option>JazzCash</option></select>
+  <input id="name" placeholder="Name">
+  <input id="phone" placeholder="Phone">
+  <input id="address" placeholder="Address">
+  <button class="checkout" onclick="placeOrder()">Place Order</button>
+</div>
+
+<!-- SUCCESS MODAL -->
+<div class="modal" id="successModal">
+<div class="modal-content">
+<h3>Order Placed ?</h3>
+<p>Your order has been sent successfully!</p>
+<button onclick="closeModal()">OK</button>
+</div>
+</div>
+
+<script>
+let cart=[];
+
+const data={
+// your original data here
+samsung:[{name:'Screen Replacement',price:5000,img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ_tqKZ6KXa_N0D-cFCY6gIg0IehHeGgChprA&s'},{name:'Battery Replacement',price:3000,img:'https://guide-images.cdn.ifixit.com/igi/EioxaiRAabFWAit5.medium'},{name:'Software Repair',price:1500,img:'https://543549e8.delivery.rocketcdn.me/wp-content/uploads/2023/03/Software-issue-1024x682.jpg'}],
+vivo:[{name:'Screen Replacement',price:4000,img:'https://laz-img-sg.alicdn.com/p/9b9535ffc7c65cd8c26b6239924c28c6.jpg'},{name:'Battery Replacement',price:2500,img:'https://img.diylooks.com/upload/store/product_l/EDA006934545.jpg'},{name:'Software Repair',price:1200,img:'https://in-exstatic-vivofs.vivo.com/gdHFRinHEMrj3yPG/20181022/ac21012b5c96b43f53530d67739d5f93.png'}],
+oppo:[{name:'Screen Replacement',price:4500,img:'https://image-cdn.ubuy.com/a-mind-for-oppo-reno4-z-5g-cph2065/400_400_100/693c3d0b66ce3176610900bd.jpg'},{name:'Battery Replacement',price:2800,img:'https://guide-images.cdn.ifixit.com/igi/fJosOBMZyqiZDtEc.medium'},{name:'Software Repair',price:2000,img:'https://www.oppo.com/content/dam/oppo/event-page-asset/rom/image/en/bgimg.png'}],
+infinix:[{name:'Screen Replacement',price:3500,img:'https://images.olx.com.pk/thumbnails/582424462-400x300.jpeg'},{name:'Battery Replacement',price:2500,img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ10bzHqumkRTZ8y5G8YMpH0p_eVTQ5mfV5ZQ&s'},{name:'Software Repair',price:1500,img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSFkSGSk3EyuQYhfY5xge77ru0Wjej-fG_Q4A&s'}],
+accessories:[{name:'Ear Buds Pro 4', marketPrice:3500, yourPrice:3000, note:'Free Delivery', img:'https://m.media-amazon.com/images/S/aplus-media-library-service-media/b7e58bb5-762b-47dc-b5b9-49493b7475f9.__CR0,0,1464,600_PT0_SX1464_V1___.jpg'}]
+};
+
+function showBrand(brand){
+let c=document.getElementById('products');
+c.innerHTML='';
+data[brand].forEach(p=>{
+if(p.marketPrice){ 
+c.innerHTML+=`<div class='card'>
+<img src='${p.img}' alt='${p.name}'>
+<h3>${p.name}</h3>
+<p style="text-decoration: line-through; color: gray;">PKR ${p.marketPrice}</p>
+<p style="font-weight:bold;">PKR ${p.yourPrice}</p>
+${p.note ? `<small>${p.note}</small>` : ""}
+<button onclick="addToCart('${p.name}',${p.yourPrice})">Add to Cart</button>
+</div>`;
+}else{ 
+c.innerHTML+=`<div class='card'>
+<img src='${p.img}' alt='${p.name}'>
+<h3>${p.name}</h3>
+<p>PKR ${p.price}</p>
+<button onclick="addToCart('${p.name}',${p.price})">Add to Cart</button>
+</div>`;
+}
+});
+document.getElementById('productsSection').scrollIntoView({behavior:'smooth'});
+}
+
+function addToCart(n,p){
+let i = cart.find(x => x.name === n);
+if(i){ i.qty++; } else { cart.push({name: n, price: p, qty: 1}); }
+updateCart();
+document.getElementById('cartDrawer').classList.add('open');
+}
+
+function updateCart(){
+let b=document.getElementById('cartItems');
+b.innerHTML='';
+let t=0;
+cart.forEach(i=>{t+=i.price*i.qty;b.innerHTML+=`<p>${i.name} x${i.qty}</p>`});
+document.getElementById('total').innerText='Total: '+t;
+}
+
+function toggleCart(){document.getElementById('cartDrawer').classList.toggle('open')}
+
+function placeOrder(){
+if(cart.length===0){alert('Cart is empty'); return;}
+let orderData = {
+items: [...cart],
+total: cart.reduce((a,i)=>a+i.price*i.qty,0),
+method: document.getElementById('method').value,
+name: document.getElementById('name').value,
+phone: document.getElementById('phone').value,
+address: document.getElementById('address').value
+};
+let orders = JSON.parse(localStorage.getItem('orders')||'[]');
+orders.push(orderData);
+localStorage.setItem('orders', JSON.stringify(orders));
+document.getElementById('successModal').style.display='flex';
+cart=[];updateCart();
+document.getElementById('name').value='';
+document.getElementById('phone').value='';
+document.getElementById('address').value='';
+}
+
+function closeModal(){document.getElementById('successModal').style.display='none'}
+
+function submitRepair(e){
+e.preventDefault();
+let problem=document.getElementById('problem').value.trim();
+let rname=document.getElementById('rname').value.trim();
+let rphone=document.getElementById('rphone').value.trim();
+let remail=document.getElementById('remail').value.trim();
+if(!problem || !rname || !rphone || !remail){alert('Please fill all fields'); return;}
+let repairs = JSON.parse(localStorage.getItem('repairs')||'[]');
+repairs.push({name:rname,phone:rphone,email:remail,problem:problem});
+localStorage.setItem('repairs',JSON.stringify(repairs));
+alert('Repair Request Submitted!');
+document.getElementById('repairForm').reset();
+}
+</script>
+</body>
+</html>

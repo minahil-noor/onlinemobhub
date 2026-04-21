@@ -175,28 +175,51 @@ accessories:[
 };
 
 function showBrand(brand){
-let c=document.getElementById('products');
-c.innerHTML='';
-data[brand].forEach(p=>{
-if(p.marketPrice){ 
-c.innerHTML+=`<div class='card'>
-<img src='${p.img}' alt='${p.name}'>
-<h3>${p.name}</h3>
-<p style="text-decoration: line-through; color: gray;">PKR ${p.marketPrice}</p>
+let c = document.getElementById('products');
+c.innerHTML = '';
+
+data[brand].forEach(p => {
+
+let card = document.createElement('div');
+card.className = "card";
+
+card.innerHTML = `
+  <img src="${p.img}" alt="${p.name}">
+  <h3>${p.name}</h3>
+`;
+
+// ? CLICK FIX (yahan bahar hona chahiye)
+card.onclick = () => openProduct(p);
+
+let priceHTML = "";
+
+if(p.marketPrice){
+priceHTML = `
+<p style="text-decoration: line-through; color: gray;">
+PKR ${p.marketPrice}
+</p>
 <p style="font-weight:bold;">PKR ${p.yourPrice}</p>
 ${p.note ? `<small>${p.note}</small>` : ""}
-<button onclick="addToCart('${p.name}',${p.yourPrice})">Add to Cart</button>
-</div>`;
-}else{ 
-c.innerHTML+=`<div class='card'>
-<img src='${p.img}' alt='${p.name}'>
-<h3>${p.name}</h3>
+<button onclick="event.stopPropagation(); addToCart('${p.name}',${p.yourPrice})">
+Add to Cart
+</button>
+`;
+}else{
+priceHTML = `
 <p>PKR ${p.price}</p>
-<button onclick="addToCart('${p.name}',${p.price})">Add to Cart</button>
-</div>`;
+<button onclick="event.stopPropagation(); addToCart('${p.name}',${p.price})">
+Add to Cart
+</button>
+`;
 }
+
+card.innerHTML += priceHTML;
+
+c.appendChild(card);
 });
-document.getElementById('productsSection').scrollIntoView({behavior:'smooth'});
+
+document.getElementById('productsSection')
+.scrollIntoView({behavior:'smooth'});
 }
 
 function addToCart(n,p){
@@ -204,6 +227,11 @@ let i = cart.find(x => x.name === n);
 if(i){ i.qty++; } else { cart.push({name: n, price: p, qty: 1}); }
 updateCart();
 document.getElementById('cartDrawer').classList.add('open');
+}
+
+function openProduct(item){
+  localStorage.setItem("selectedItem", JSON.stringify(item));
+  window.location.href = "details.html";
 }
 
 function updateCart(){
